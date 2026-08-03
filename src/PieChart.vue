@@ -1,11 +1,12 @@
 <template>
-  <svg class="pie">
+  <svg class="pie" viewBox="0 0 100 100">
     <circle
-      v-for="item in dataObjects"
+      v-for="(item, index) in dataObjects"
+      :key="index"
       v-bind:style="{strokeDasharray: `${item.relativeSize} ${circleLength}`, strokeDashoffset: item.offset}"
-      r="25%"
-      cx="50%"
-      cy="50%"
+      r="25"
+      cx="50"
+      cy="50"
     />
   </svg>
 </template>
@@ -20,7 +21,7 @@
     data() {
       return {
         data: [10,20,40,50],
-        circleLength: 371.9451599121094,
+        circleLength: 157.07963267948966,
         hasMounted: false
       }
     },
